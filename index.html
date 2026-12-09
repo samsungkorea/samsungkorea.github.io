@@ -2,11 +2,130 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fly Sky</title>
-<meta http-equiv="refresh" content="0; url=/flysky/">
-<script>location.replace('/flysky/'+location.hash)</script>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#c9cfe2;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;color:#15161a}a{color:inherit}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>samsungkorea.kr</title>
+<meta name="description" content="samsungkorea.kr에서 만든 사이트 모음">
+<meta name="theme-color" content="#e9eef8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121726" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="samsungkorea.kr">
+<meta property="og:description" content="만든 사이트를 한곳에 모았어요">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+<script>
+/* 예전에는 첫 화면이 Fly Sky로 넘어갔음: samsungkorea.kr/#timer 같은 옛 링크는 Fly Sky로 이어 줌 */
+if (location.hash.length > 1) location.replace('/flysky/' + location.hash);
+</script>
+<style>
+:root{
+  --bg:#e9eef8; --ink:#17203a; --sub:#5a6582; --faint:#8c95ad;
+  --b1:#a9c6ff; --b2:#d3bfff; --b3:#a6e6db;
+  --card:rgba(255,255,255,.58); --card-hover:rgba(255,255,255,.82);
+  --rim:rgba(255,255,255,.8); --shadow:0 1px 2px rgba(23,32,58,.05),0 8px 24px -12px rgba(23,32,58,.18);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#121726; --ink:#eef1fa; --sub:#a3abc2; --faint:#6f7894;
+    --b1:#2f4a8a; --b2:#4b3a7d; --b3:#1f5b55;
+    --card:rgba(255,255,255,.06); --card-hover:rgba(255,255,255,.11);
+    --rim:rgba(255,255,255,.1); --shadow:0 8px 24px -12px rgba(0,0,0,.6);
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh; min-height:100dvh; background:var(--bg); color:var(--ink);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+.blobs{position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden}
+.blobs i{position:absolute; border-radius:50%; filter:blur(70px); opacity:.75}
+.blobs i:nth-child(1){width:46vmax;height:46vmax;left:-14vmax;top:-16vmax;background:var(--b1)}
+.blobs i:nth-child(2){width:40vmax;height:40vmax;right:-14vmax;top:18vh;background:var(--b2)}
+.blobs i:nth-child(3){width:38vmax;height:38vmax;left:12vw;bottom:-20vmax;background:var(--b3)}
+main{
+  position:relative; z-index:1; max-width:560px; margin:0 auto;
+  padding:calc(56px + env(safe-area-inset-top)) 20px calc(40px + env(safe-area-inset-bottom));
+}
+header{text-align:center; margin-bottom:32px}
+.mark{
+  width:68px; height:68px; margin:0 auto 16px; border-radius:22px; display:grid; place-items:center;
+  font-size:34px; background:var(--card); border:1px solid var(--rim); box-shadow:var(--shadow);
+  backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+}
+h1{font-size:24px; font-weight:700; letter-spacing:-.02em}
+header p{margin-top:6px; font-size:15px; color:var(--sub)}
+ul{list-style:none; display:grid; gap:12px}
+a.link{
+  display:flex; align-items:center; gap:14px; padding:14px 16px; min-height:72px;
+  text-decoration:none; color:inherit; border-radius:20px;
+  background:var(--card); border:1px solid var(--rim); box-shadow:var(--shadow);
+  backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+  transition:background .2s var(--ease), transform .2s var(--ease);
+  -webkit-tap-highlight-color:transparent;
+}
+@media (hover:hover){ a.link:hover{background:var(--card-hover); transform:translateY(-2px)} }
+a.link:active{transform:scale(.98)}
+a.link:focus-visible{outline:2px solid #5d6ca8; outline-offset:3px}
+.ico{
+  flex:none; width:44px; height:44px; border-radius:13px; display:grid; place-items:center;
+  font-size:24px; background:rgba(255,255,255,.7); overflow:hidden;
+}
+@media (prefers-color-scheme:dark){ .ico{background:rgba(255,255,255,.1)} }
+.ico img{width:100%; height:100%; object-fit:cover; display:block}
+.ico.pic{background:#fff}
+.ico.small img{width:30px; height:30px}
+.txt{flex:1; min-width:0}
+.txt b{display:block; font-size:16px; font-weight:650; letter-spacing:-.01em}
+.txt span{display:block; margin-top:2px; font-size:13.5px; color:var(--sub); line-height:1.4; word-break:keep-all; overflow-wrap:break-word}
+.arrow{flex:none; width:18px; height:18px; color:var(--faint); transition:transform .2s var(--ease)}
+@media (hover:hover){ a.link:hover .arrow{transform:translateX(3px)} }
+footer{margin-top:36px; text-align:center; font-size:12.5px; color:var(--faint)}
+@media (prefers-reduced-motion:reduce){ *{transition:none!important} }
+</style>
 </head>
-<body><a href="/flysky/">Fly Sky로 이동</a></body>
+<body>
+<div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+<main>
+  <header>
+    <div class="mark" aria-hidden="true">🧭</div>
+    <h1>samsungkorea.kr</h1>
+    <p>만든 사이트를 한곳에 모았어요</p>
+  </header>
+
+  <ul>
+    <li><a class="link" href="/flysky/">
+      <span class="ico pic"><img src="/flysky/icon-192.png" alt="" width="44" height="44"></span>
+      <span class="txt"><b>Fly Sky</b><span>수능 타이머 · 입시 · 캘린더 · 면접 연습</span></span>
+      <svg class="arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a></li>
+    <li><a class="link" href="/monaco/">
+      <span class="ico" aria-hidden="true">🛩️</span>
+      <span class="txt"><b>Fly Sky · Monaco</b><span>하늘에서 내려다보는 모나코 3D 풍경</span></span>
+      <svg class="arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a></li>
+    <li><a class="link" href="/travelog/">
+      <span class="ico pic"><img src="/travelog/favicon.svg" alt="" width="44" height="44"></span>
+      <span class="txt"><b>travelog</b><span>다녀온 나라를 칠하는 나만의 여행 지도</span></span>
+      <svg class="arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a></li>
+    <li><a class="link" href="/zoomout-geography/">
+      <span class="ico pic small"><img src="/zoomout-geography/favicon.png" alt="" width="44" height="44"></span>
+      <span class="txt"><b>ZoomOut Geography</b><span>라벨 없는 위성 사진으로 도시 맞히기</span></span>
+      <svg class="arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a></li>
+    <li><a class="link" href="/yonsei-medical/">
+      <span class="ico pic"><img src="/yonsei-medical/favicon.png" alt="" width="44" height="44"></span>
+      <span class="txt"><b>활우 스튜디오</b><span>연세대 활동우수형 · 고려대 계열적합형 구술 기출 연습</span></span>
+      <svg class="arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a></li>
+    <li><a class="link" href="/todaysmenu/">
+      <span class="ico" aria-hidden="true">🍱</span>
+      <span class="txt"><b>세종영재 급식</b><span>오늘의 급식 메뉴</span></span>
+      <svg class="arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a></li>
+  </ul>
+
+  <footer>samsungkorea.kr</footer>
+</main>
+</body>
 </html>
