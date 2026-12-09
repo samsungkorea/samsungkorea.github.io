@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="samsungkorea.kr">
 <meta property="og:description" content="만든 사이트를 한곳에 모았어요">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2317203a'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='-apple-system,Helvetica,Arial,sans-serif' font-weight='700' font-size='38' fill='%23fff'%3ES%3C/text%3E%3C/svg%3E">
 <script>
 /* 예전에는 첫 화면이 Fly Sky로 넘어갔음: samsungkorea.kr/#timer 같은 옛 링크는 Fly Sky로 이어 줌 */
 if (location.hash.length > 1) location.replace('/flysky/' + location.hash);
@@ -42,8 +42,9 @@ main{
 }
 header{text-align:center; margin-bottom:32px}
 .mark{
-  width:68px; height:68px; margin:0 auto 16px; border-radius:22px; display:grid; place-items:center;
-  font-size:34px; background:var(--card); border:1px solid var(--rim); box-shadow:var(--shadow);
+  width:60px; height:60px; margin:0 auto 18px; border-radius:18px; display:grid; place-items:center;
+  font-size:30px; font-weight:700; letter-spacing:-.03em; line-height:1;
+  background:var(--ink); color:var(--bg);
 }
 h1{font-size:24px; font-weight:700; letter-spacing:-.02em}
 header p{margin-top:6px; font-size:15px; color:var(--sub)}
@@ -78,7 +79,7 @@ footer{margin-top:36px; text-align:center; font-size:12.5px; color:var(--faint)}
 <body>
 <main>
   <header>
-    <div class="mark" aria-hidden="true">🧭</div>
+    <div class="mark" aria-hidden="true">S</div>
     <h1>samsungkorea.kr</h1>
     <p>만든 사이트를 한곳에 모았어요</p>
   </header>
