@@ -431,7 +431,7 @@ noscript a{color:var(--ink)}
   function step(now) {
     var dt = Math.max(0, Math.min(0.04, (now - sp.last) / 1000)); sp.last = now; /* rAF 시각이 go() 시각보다 앞설 수 있어 음수는 버림 */
     for (var i = 0; i < 8; i++) { var h = dt / 8; sp.v += (FREQ * FREQ * (sp.to - sp.x) - 2 * DAMP * FREQ * sp.v) * h; sp.x += sp.v * h; }
-    if (Math.abs(sp.to - sp.x) < 0.0008 && Math.abs(sp.v) < 0.01) { sp.x = sp.to; sp.v = 0; paint(); settle(); return; }
+    if (Math.abs(sp.to - sp.x) < 0.003 && Math.abs(sp.v) < 0.05) /* 1px 안쪽이면 멈춤 */ { sp.x = sp.to; sp.v = 0; paint(); settle(); return; }
     paint(); sp.raf = requestAnimationFrame(step);
   }
   function go(to) {
@@ -453,7 +453,7 @@ noscript a{color:var(--ink)}
         flip.style.setProperty('--r', (sp.g.H * 48 / 1280) + 'px'); /* 카드 이미지에 구워진 모서리와 같게 */
         paint();
       }
-      pop.classList.add('on');
+      pop.classList.add('on'); pop.style.pointerEvents = '';
       carousel.set({ hideCard: k }); /* 캐러셀 속 그 카드를 숨겨서, 카드가 그대로 들려 올라오는 것처럼 */
       go(1);
     };
@@ -462,6 +462,7 @@ noscript a{color:var(--ink)}
   function closePop() {
     if (!popOpen) return;
     popOpen = false;
+    pop.style.pointerEvents = 'none'; /* 돌아가는 동안에도 뒤 화면을 바로 만질 수 있게 */
     go(0);
   }
   dim.addEventListener('click', closePop);
