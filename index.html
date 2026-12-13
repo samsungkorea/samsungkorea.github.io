@@ -353,6 +353,7 @@ noscript a{color:var(--ink)}
   /* 키보드 */
   carousel.tabIndex = 0;
   carousel.addEventListener('keydown', function (e) {
+    if (popOpen) return;
     if (e.key === 'ArrowRight') { carousel.next(); e.preventDefault(); }
     else if (e.key === 'ArrowLeft') { carousel.prev(); e.preventDefault(); }
     else if (e.key === 'Enter') { openPop(); e.preventDefault(); }
@@ -411,6 +412,7 @@ noscript a{color:var(--ink)}
   var sp = { x: 0, v: 0, to: 0, raf: 0, last: 0, g: null };
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function paint() {
+    if (!sp.g) return;
     var g = sp.g, x = sp.x, k = Math.max(0, Math.min(1, x));
     var X = g.sx + (g.x - g.sx) * x, Y = g.sy + (g.y - g.sy) * x, S = g.s + (1 - g.s) * x;
     flip.style.transform = 'translate(' + X + 'px,' + Y + 'px) scale(' + S + ')';
@@ -424,9 +426,6 @@ noscript a{color:var(--ink)}
     if (sp.to === 0) { /* 제자리로 돌아옴: 캐러셀 카드를 다시 보이고 한 프레임 뒤에 팝업을 걷음 */
       carousel.set({ hideCard: -1 });
       requestAnimationFrame(function () { if (sp.to === 0 && !sp.raf) { pop.classList.remove('on'); } });
-      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
-    } else {
-      document.getElementById('popGo').focus({ preventScroll: true });
     }
   }
   function step(now) {
@@ -456,6 +455,7 @@ noscript a{color:var(--ink)}
       }
       pop.classList.add('on'); pop.style.pointerEvents = '';
       carousel.set({ hideCard: k }); /* 캐러셀 속 그 카드를 숨겨서, 카드가 그대로 들려 올라오는 것처럼 */
+      document.getElementById('popClose').focus({ preventScroll: true }); /* 키 입력이 뒤 캐러셀로 가지 않게 */
       go(1);
     };
     (popImg.decode ? popImg.decode() : Promise.resolve()).then(start, start);
@@ -463,7 +463,9 @@ noscript a{color:var(--ink)}
   function closePop() {
     if (!popOpen) return;
     popOpen = false;
+    if (!pop.classList.contains('on')) return; /* 아직 뜨기 전이면 그냥 취소 */
     pop.style.pointerEvents = 'none'; /* 돌아가는 동안에도 뒤 화면을 바로 만질 수 있게 */
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); /* 방향키가 곧바로 캐러셀로 가게 */
     go(0);
   }
   /* 닫히는 중에 캐러셀을 넘기면: 날아가던 카드를 기다리지 않고 바로 걷고, 숨겼던 카드를 다시 보임 */
@@ -474,13 +476,15 @@ noscript a{color:var(--ink)}
     carousel.set({ hideCard: -1 });
     pop.classList.remove('on');
   }
-  ['pointerdown', 'wheel', 'keydown'].forEach(function (ev) { carousel.addEventListener(ev, finishClose, { capture: true, passive: true }); });
+  ['pointerdown', 'wheel'].forEach(function (ev) { carousel.addEventListener(ev, finishClose, { capture: true, passive: true }); });
+  carousel.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') finishClose(); }, true);
   carousel.addEventListener('indexchange', finishClose);
   dim.addEventListener('click', closePop);
   document.getElementById('popClose').addEventListener('click', closePop);
   document.addEventListener('keydown', function (e) {
     if (!popOpen) return;
-    if (e.key === 'Escape') { closePop(); e.preventDefault(); }
+    if (e.key === 'Escape') { closePop(); e.preventDefault(); e.stopPropagation(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'Enter' && e.target === carousel) { e.preventDefault(); e.stopPropagation(); } /* 팝업이 떠 있는 동안 뒤 캐러셀은 움직이지 않음 */
     else if (e.key === 'Tab') { /* 팝업 안에서만 포커스 이동 */
       var a = document.getElementById('popClose'), b = document.getElementById('popGo');
       if (e.shiftKey && document.activeElement === a) { b.focus(); e.preventDefault(); }
