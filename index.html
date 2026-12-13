@@ -281,7 +281,7 @@ noscript a{color:var(--ink)}
     var b = document.createElement('button');
     b.type = 'button';
     b.setAttribute('aria-label', s.name);
-    b.addEventListener('click', function () { carousel.show(k); });
+    b.addEventListener('click', function () { finishClose(); carousel.show(k); });
     bar.insertBefore(b, barInd);
   });
 
@@ -337,8 +337,8 @@ noscript a{color:var(--ink)}
   setIndex(0, 0);
   carousel.addEventListener('indexchange', function (e) { setIndex(e.detail.index); });
 
-  document.getElementById('prev').addEventListener('click', function () { carousel.prev(); });
-  document.getElementById('next').addEventListener('click', function () { carousel.next(); });
+  document.getElementById('prev').addEventListener('click', function () { finishClose(); carousel.prev(); });
+  document.getElementById('next').addEventListener('click', function () { finishClose(); carousel.next(); });
 
   /* 열기 버튼: 커서 쪽으로 아주 살짝 끌림 */
   if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
@@ -359,6 +359,7 @@ noscript a{color:var(--ink)}
   });
   document.addEventListener('keydown', function (e) {
     if (popOpen || e.target !== document.body) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') finishClose();
     if (e.key === 'ArrowRight') carousel.next();
     else if (e.key === 'ArrowLeft') carousel.prev();
   });
@@ -465,6 +466,16 @@ noscript a{color:var(--ink)}
     pop.style.pointerEvents = 'none'; /* 돌아가는 동안에도 뒤 화면을 바로 만질 수 있게 */
     go(0);
   }
+  /* 닫히는 중에 캐러셀을 넘기면: 날아가던 카드를 기다리지 않고 바로 걷고, 숨겼던 카드를 다시 보임 */
+  function finishClose() {
+    if (popOpen || !pop.classList.contains('on')) return;
+    if (sp.raf) cancelAnimationFrame(sp.raf);
+    sp.raf = 0; sp.x = 0; sp.v = 0; sp.to = 0;
+    carousel.set({ hideCard: -1 });
+    pop.classList.remove('on');
+  }
+  ['pointerdown', 'wheel', 'keydown'].forEach(function (ev) { carousel.addEventListener(ev, finishClose, { capture: true, passive: true }); });
+  carousel.addEventListener('indexchange', finishClose);
   dim.addEventListener('click', closePop);
   document.getElementById('popClose').addEventListener('click', closePop);
   document.addEventListener('keydown', function (e) {
@@ -479,7 +490,7 @@ noscript a{color:var(--ink)}
   window.addEventListener('resize', function () { if (pop.classList.contains('on')) { setTimeout(function () { sp.g = geometry(); flip.style.width = sp.g.W + 'px'; flip.style.height = sp.g.H + 'px'; paint(); }, 0); } });
 
   /* ===== 카드 크기 (원본과 같은 계산) ===== */
-  var CARD_HEIGHT = 0.8, PHONE_GAP_PX = 40, PHONE_CARD_HEIGHT = 0.96, PHONE_CARD_WIDTH = 0.76;
+  var CARD_HEIGHT = 0.8, PHONE_GAP_PX = 18, PHONE_CARD_HEIGHT = 0.96, PHONE_CARD_WIDTH = 0.62;
   var MIN_GAP_PX = 48;
   var cardBox = null;
   var FOV = 32, CARD_W = 0.8, CARD_H = 1, DEPTH = 0.515;
@@ -507,6 +518,8 @@ noscript a{color:var(--ink)}
     cardBox = { w: hpx * CARD_W / CARD_H, h: hpx, cx: c.left + w / 2, cy: f.top + frameH / 2 };
     var opts = { hFrac: hFrac, lift: lift };
     if (tall) { opts.wFracTall = wFrac; opts.gapTall = gap; } else { opts.wFrac = wFrac; opts.gap = gap; }
+    /* 폰에서는 옆 카드가 좁게 보이므로 프리즘(늘어남 · 색 갈라짐)이 더 안쪽에서 시작되고 조금 더 진하게 */
+    if (tall) { opts.zone = 0.05; opts.aberration = 0.06; opts.rim = 1.2; } else { opts.zone = 0.4; opts.aberration = 0.03; opts.rim = 0.9; }
     carousel.set(opts);
   }
   fitCards();
