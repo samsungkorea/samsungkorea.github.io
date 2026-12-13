@@ -91,6 +91,51 @@ body{
 noscript ul{position:relative;z-index:3;list-style:none;margin:100px auto;padding:0 24px;max-width:480px;line-height:2}
 noscript a{color:var(--ink)}
 
+
+/* ===== 상세 팝업: 카드가 커지며 뒤집힘 ===== */
+.pop{position:fixed;inset:0;z-index:20;visibility:hidden}
+.pop.on{visibility:visible}
+.pop-dim{position:absolute;inset:0;background:rgba(18,22,34,.42);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0}
+.flip{position:absolute;left:0;top:0;perspective:1600px;transform-origin:0 0;will-change:transform}
+.flip-in{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.face{position:absolute;inset:0;border-radius:var(--r,24px);overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.face.front img{width:100%;height:100%;display:block}
+.face.back{transform:rotateY(180deg);color:#fff;display:flex;flex-direction:column;padding:30px 30px 26px}
+.back-bg{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(38px) saturate(1.15);transform:scale(1.15)}
+.back-bg::after{content:"";position:absolute;inset:0;background:rgba(10,14,28,.22)}
+.back-in{position:relative;display:flex;flex-direction:column;height:100%}
+.back-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.back-top small{font-size:13px;font-weight:600;opacity:.75;letter-spacing:.01em}
+.back h2{margin:6px 0 0;font-size:28px;font-weight:700;letter-spacing:-.025em;line-height:1.2}
+.back p{margin:12px 0 0;font-size:15.5px;line-height:1.55;opacity:.9;word-break:keep-all}
+.back ul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
+.back li{display:flex;gap:10px;font-size:14.5px;line-height:1.45;word-break:keep-all}
+.back li::before{content:"";flex:none;width:6px;height:6px;margin-top:8px;border-radius:50%;background:#fff;opacity:.8}
+.back .tags{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px;padding-top:18px}
+.back .tags span{font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.16)}
+.back-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
+.back-row .path{flex:1;min-width:0;font-size:14px;opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.go{flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:23px;background:#fff;color:#17203a;
+  text-decoration:none;font-size:15px;font-weight:650;transition:transform .2s var(--ease),gap .3s var(--ease);-webkit-tap-highlight-color:transparent}
+.go svg{width:16px;height:16px}
+@media (hover:hover){ .go:hover{gap:12px} }
+.go:active{transform:scale(.95)}
+.x{flex:none;width:36px;height:36px;margin:-4px -6px 0 0;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+  background:rgba(255,255,255,.16);color:#fff;transition:transform .2s var(--ease),background .2s;-webkit-tap-highlight-color:transparent}
+.x svg{width:16px;height:16px}
+@media (hover:hover){ .x:hover{background:rgba(255,255,255,.26)} }
+.x:active{transform:scale(.9)}
+.go:focus-visible,.x:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (max-width:600px){
+  .face.back{padding:24px 22px 20px}
+  .back h2{font-size:24px}
+  .back p{font-size:14.5px;margin-top:10px}
+  .back ul{margin-top:14px;gap:8px}
+  .back li{font-size:13.5px}
+  .back .tags{padding-top:12px}
+  .back-row{margin-top:14px}
+}
+
 @media (max-width:600px){
   :root{--top:calc(68px + env(safe-area-inset-top));--bottom:calc(138px + env(safe-area-inset-bottom))}
   .top{padding-left:20px;padding-right:20px}
@@ -122,6 +167,32 @@ noscript a{color:var(--ink)}
     <div class="bar" id="bar"><i id="barIndicator"></i></div>
   </div>
 
+
+  <div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popTitle">
+    <div class="pop-dim" id="popDim"></div>
+    <div class="flip" id="flip">
+      <div class="flip-in" id="flipIn">
+        <div class="face front"><img id="popImg" alt=""></div>
+        <div class="face back">
+          <div class="back-bg" id="popBg"></div>
+          <div class="back-in">
+            <div class="back-top">
+              <div><small id="popCat"></small><h2 id="popTitle"></h2></div>
+              <button class="x" id="popClose" type="button" aria-label="닫기"><svg viewBox="0 0 20 20" fill="none"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+            </div>
+            <p id="popDesc"></p>
+            <ul id="popList"></ul>
+            <div class="tags" id="popTags"></div>
+            <div class="back-row">
+              <span class="path" id="popPath"></span>
+              <a class="go" id="popGo" href="/">사이트 열기<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4.5-5L15 10l-4.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <nav class="sr" aria-label="사이트 목록">
     <ul id="list"></ul>
   </nav>
@@ -150,22 +221,47 @@ noscript a{color:var(--ink)}
 (function () {
   'use strict';
   var SITES = [
-    { id: 'flysky',            name: 'Fly Sky',            desc: '수능 타이머 · 입시 · 캘린더 · 면접 연습' },
-    { id: 'monaco',            name: 'Fly Sky · Monaco',   desc: '하늘에서 내려다보는 모나코 3D 풍경' },
-    { id: 'travelog',          name: 'travelog',           desc: '다녀온 나라를 칠하는 나만의 여행 지도' },
-    { id: 'zoomout-geography', name: 'ZoomOut Geography',  desc: '라벨 없는 위성 사진으로 도시 맞히기' },
-    { id: 'interactive',       name: 'Interactive',        desc: '새우와 소쿠리를 만져 보는 3D 작품' },
-    { id: 'yonsei-medical',    name: '활우 스튜디오',        desc: '연세대 활동우수형 · 고려대 계열적합형 구술 기출 연습' },
-    { id: 'sasadomi',          name: 'sasadomi',           desc: '세종과학예술영재학교 기숙사 메인' },
-    { id: 'todaysmenu',        name: '세종영재 급식',        desc: '오늘의 급식 메뉴' }
+    { id: 'flysky', name: 'Fly Sky', desc: '수능 타이머 · 입시 · 캘린더 · 면접 연습', cat: '입시 · 학습',
+      about: '수능까지 남은 날을 세고, 입시 일정과 공부 시간을 한곳에서 챙기는 앱이에요.',
+      points: ['실제 수능 시간표대로 흘러가는 수능 타이머와 모의 수능', '지원 대학의 입시 일정을 모아 보는 캘린더', '열품타 그룹 연동과 면접 연습'],
+      tags: ['타이머', '캘린더', 'PWA'] },
+    { id: 'monaco', name: 'Fly Sky · Monaco', desc: '하늘에서 내려다보는 모나코 3D 풍경', cat: '3D 풍경',
+      about: '모나코 항구를 하늘에서 내려다보며 돌려 보고 확대해 보는 3D 풍경이에요.',
+      points: ['한 손가락으로 돌리고, 두 손가락으로 확대와 이동', '낮 · 노을 · 밤으로 바뀌는 하늘', '도시 위를 달리는 주행 모드'],
+      tags: ['3D', 'WebGL'] },
+    { id: 'travelog', name: 'travelog', desc: '다녀온 나라를 칠하는 나만의 여행 지도', cat: '여행',
+      about: '다녀온 나라를 지도에 칠하고 기록하는 나만의 여행 지도예요.',
+      points: ['다녀옴 · 살아봄 · 가고 싶음으로 나라를 칠하기', '195개국 중 몇 곳인지, 대륙별 진행률', '공유 링크와 이미지로 내 지도 보내기'],
+      tags: ['지도', '기록'] },
+    { id: 'zoomout-geography', name: 'ZoomOut Geography', desc: '라벨 없는 위성 사진으로 도시 맞히기', cat: '게임',
+      about: '라벨 없는 위성 사진만 보고 도시를 맞히는 퀴즈예요. 전 세계 771개 도시가 나와요.',
+      points: ['출제 범위와 문제 수를 골라 새 게임 시작', '틀린 도시만 모아 다시 풀기', '즐겨찾기와 기록 저장'],
+      tags: ['퀴즈', '지리', '위성 사진'] },
+    { id: 'interactive', name: 'Interactive', desc: '새우와 소쿠리를 만져 보는 3D 작품', cat: '3D 작품',
+      about: '직접 만든 3D 작품을 손으로 만져 보는 곳이에요.',
+      points: ['소쿠리에 담긴 보리새우: 누르면 그 자리의 새우가 뜀', '보리새우: 돌려 보고 확대해 보기', '빨간 소쿠리: 뒤집어 보기'],
+      tags: ['3D', '물리 시뮬레이션'] },
+    { id: 'yonsei-medical', name: '활우 스튜디오', desc: '연세대 활동우수형 · 고려대 계열적합형 구술 기출 연습', cat: '입시 · 면접',
+      about: '연세대 활동우수형과 고려대 계열적합형 구술 기출을 연습하는 곳이에요.',
+      points: ['기출 한 세트를 시간 재고 풀어 보기', '제시문 속 낱말로 기출 찾기', '연세대 30세트, 고려대 12세트'],
+      tags: ['구술', '면접', '기출'] },
+    { id: 'sasadomi', name: 'sasadomi', desc: '세종과학예술영재학교 기숙사 메인', cat: '학교',
+      about: '세종과학예술영재학교 기숙사 생활을 한곳에서 보는 메인 페이지예요.',
+      points: ['기숙사 공지사항', '내 상점 · 벌점 확인', '게시판 · 일정 · 학습 메뉴'],
+      tags: ['학교', '기숙사'] },
+    { id: 'todaysmenu', name: '세종영재 급식', desc: '오늘의 급식 메뉴', cat: '학교',
+      about: '세종과학예술영재학교의 오늘 급식을 바로 보여 줘요.',
+      points: ['조식 · 중식 · 석식을 한 화면에', '지금 시간의 식사를 먼저 펼쳐 줌', '날짜 넘기기와 다크 모드'],
+      tags: ['급식', 'NEIS'] }
   ];
   var n = SITES.length;
+  var cardSrc = function (s) { return '/assets/cards/' + s.id + '.webp?v=' + CARD_V; };
   var CARD_V = '202612131611'; /* 카드 이미지를 바꾸면 이 값을 올려서 캐시를 무효화 */
   var href = function (s) { return '/' + s.id + '/'; };
 
   var carousel = document.getElementById('work-carousel');
   var frame = document.querySelector('.carousel-frame');
-  carousel.images = SITES.map(function (s) { return '/assets/cards/' + s.id + '.webp?v=' + CARD_V; });
+  carousel.images = SITES.map(cardSrc);
 
   /* 스크린리더용 목록 */
   document.getElementById('list').innerHTML = SITES.map(function (s) {
@@ -259,10 +355,10 @@ noscript a{color:var(--ink)}
   carousel.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowRight') { carousel.next(); e.preventDefault(); }
     else if (e.key === 'ArrowLeft') { carousel.prev(); e.preventDefault(); }
-    else if (e.key === 'Enter') { location.href = openEl.href; }
+    else if (e.key === 'Enter') { openPop(); e.preventDefault(); }
   });
   document.addEventListener('keydown', function (e) {
-    if (e.target !== document.body) return;
+    if (popOpen || e.target !== document.body) return;
     if (e.key === 'ArrowRight') carousel.next();
     else if (e.key === 'ArrowLeft') carousel.prev();
   });
@@ -278,13 +374,88 @@ noscript a{color:var(--ink)}
     var r = carousel.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width;
     var c = carousel._c;
     if (moved < 6 && quick && fx >= 0.33 && fx <= 0.67 && c && Math.abs(c.position - c.target) < 0.05) {
-      location.href = openEl.href;
+      openPop();
     }
   });
+
+
+  /* ===== 상세 팝업 ===== */
+  var pop = document.getElementById('pop'), dim = document.getElementById('popDim');
+  var flip = document.getElementById('flip'), flipIn = document.getElementById('flipIn');
+  var popOpen = false, anims = [], lastFocus = null;
+  var EASE = 'cubic-bezier(.2,.9,.25,1)';
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function fill(s) {
+    document.getElementById('popImg').src = cardSrc(s);
+    document.getElementById('popBg').style.backgroundImage = 'url("' + cardSrc(s) + '")';
+    document.getElementById('popCat').textContent = s.cat;
+    document.getElementById('popTitle').textContent = s.name;
+    document.getElementById('popDesc').textContent = s.about;
+    document.getElementById('popList').innerHTML = s.points.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    document.getElementById('popTags').innerHTML = s.tags.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('');
+    document.getElementById('popPath').textContent = '/' + s.id;
+    document.getElementById('popGo').href = href(s);
+  }
+  function geometry() {
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var W = Math.min(460, vw * 0.88), H = W * 1.25;
+    if (H > vh * 0.86) { H = vh * 0.86; W = H / 1.25; }
+    var b = cardBox || { w: W * 0.7, h: H * 0.7, cx: vw / 2, cy: vh / 2 };
+    return { W: W, H: H, x: (vw - W) / 2, y: (vh - H) / 2, s: b.h / H, sx: b.cx - b.w / 2, sy: b.cy - b.h / 2 };
+  }
+  function run(reverse) {
+    /* 진행 중인 애니메이션이 있으면 그 자리에서 방향만 바꿈 */
+    if (anims.length && anims[0].playState === 'running') { anims.forEach(function (a) { a.reverse(); }); return anims[0].finished; }
+    var g = geometry();
+    flip.style.width = g.W + 'px'; flip.style.height = g.H + 'px';
+    flip.style.setProperty('--r', (g.H * 48 / 1280) + 'px'); /* 카드 이미지에 구워진 모서리와 같게 */
+    var from = 'translate(' + g.sx + 'px,' + g.sy + 'px) scale(' + g.s + ')', to = 'translate(' + g.x + 'px,' + g.y + 'px) scale(1)';
+    var d = reduce ? 1 : 720;
+    anims = [
+      flip.animate([{ transform: from }, { transform: to }], { duration: d, easing: EASE, fill: 'both' }),
+      flipIn.animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(180deg)' }], { duration: d, easing: 'cubic-bezier(.45,.05,.2,1)', fill: 'both' }),
+      dim.animate([{ opacity: 0 }, { opacity: 1 }], { duration: d * 0.6, easing: 'ease-out', fill: 'both' })
+    ];
+    if (reverse) anims.forEach(function (a) { a.reverse(); });
+    return anims[0].finished;
+  }
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function openPop() {
+    if (popOpen) return;
+    var c = carousel._c; if (c && Math.abs(c.position - c.target) > 0.05) return;
+    popOpen = true; lastFocus = document.activeElement;
+    fill(SITES[current]);
+    pop.classList.add('on');
+    run(false).then(function () { if (popOpen) document.getElementById('popGo').focus({ preventScroll: true }); }).catch(function () {});
+  }
+  function closePop() {
+    if (!popOpen) return;
+    popOpen = false;
+    var running = anims.length && anims[0].playState === 'running';
+    var p = running ? (anims.forEach(function (a) { a.reverse(); }), anims[0].finished) : (anims = [], run(true));
+    p.then(function () {
+      if (popOpen) return;
+      pop.classList.remove('on'); anims.forEach(function (a) { a.cancel(); }); anims = [];
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    }).catch(function () {});
+  }
+  dim.addEventListener('click', closePop);
+  document.getElementById('popClose').addEventListener('click', closePop);
+  document.addEventListener('keydown', function (e) {
+    if (!popOpen) return;
+    if (e.key === 'Escape') { closePop(); e.preventDefault(); }
+    else if (e.key === 'Tab') { /* 팝업 안에서만 포커스 이동 */
+      var a = document.getElementById('popClose'), b = document.getElementById('popGo');
+      if (e.shiftKey && document.activeElement === a) { b.focus(); e.preventDefault(); }
+      else if (!e.shiftKey && document.activeElement === b) { a.focus(); e.preventDefault(); }
+    }
+  }, true);
+  window.addEventListener('resize', function () { if (popOpen && !(anims.length && anims[0].playState === 'running')) { anims.forEach(function (a) { a.cancel(); }); anims = []; run(false); anims.forEach(function (a) { a.finish(); }); } });
 
   /* ===== 카드 크기 (원본과 같은 계산) ===== */
   var CARD_HEIGHT = 0.8, PHONE_GAP_PX = 40, PHONE_CARD_HEIGHT = 0.96, PHONE_CARD_WIDTH = 0.76;
   var MIN_GAP_PX = 48;
+  var cardBox = null;
   var FOV = 32, CARD_W = 0.8, CARD_H = 1, DEPTH = 0.515;
   function fitCards() {
     if (typeof carousel.set !== 'function') return;
@@ -306,6 +477,8 @@ noscript a{color:var(--ink)}
     var centreHalf = (CARD_W / 2) / (D * t * aspect);
     var sideHalf = (CARD_W / 2) / ((D + D * DEPTH) * t * aspect);
     var gap = tall ? PHONE_GAP_PX / (w / 2) : Math.max(0, 1 - centreHalf - 2 * sideHalf);
+    var hpx = CARD_H / (2 * t * D) * h;
+    cardBox = { w: hpx * CARD_W / CARD_H, h: hpx, cx: c.left + w / 2, cy: f.top + frameH / 2 };
     var opts = { hFrac: hFrac, lift: lift };
     if (tall) { opts.wFracTall = wFrac; opts.gapTall = gap; } else { opts.wFrac = wFrac; opts.gap = gap; }
     carousel.set(opts);
