@@ -443,6 +443,7 @@ noscript a{color:var(--ink)}
     if (popOpen) return;
     var c = carousel._c; if (c && Math.abs(c.position - c.target) > 0.05) return;
     popOpen = true; lastFocus = document.activeElement;
+    history.pushState({ pop: 1 }, ''); /* 뒤로가기는 팝업만 닫게 */
     var k = current;
     fill(SITES[k]);
     var start = function () {
@@ -460,9 +461,10 @@ noscript a{color:var(--ink)}
     };
     (popImg.decode ? popImg.decode() : Promise.resolve()).then(start, start);
   }
-  function closePop() {
+  function closePop(fromHistory) {
     if (!popOpen) return;
     popOpen = false;
+    if (fromHistory !== true && history.state && history.state.pop) history.back(); /* 열 때 넣은 기록을 되돌림 */
     if (!pop.classList.contains('on')) return; /* 아직 뜨기 전이면 그냥 취소 */
     pop.style.pointerEvents = 'none'; /* 돌아가는 동안에도 뒤 화면을 바로 만질 수 있게 */
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); /* 방향키가 곧바로 캐러셀로 가게 */
@@ -481,6 +483,8 @@ noscript a{color:var(--ink)}
   carousel.addEventListener('indexchange', finishClose);
   dim.addEventListener('click', closePop);
   document.getElementById('popClose').addEventListener('click', closePop);
+  window.addEventListener('popstate', function () { closePop(true); });
+  if (history.state && history.state.pop) history.replaceState(null, ''); /* 새로고침 등으로 남은 기록 정리 */
   document.addEventListener('keydown', function (e) {
     if (!popOpen) return;
     if (e.key === 'Escape') { closePop(); e.preventDefault(); e.stopPropagation(); }
