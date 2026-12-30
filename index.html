@@ -9,7 +9,7 @@
 <meta property="og:title" content="samsungkorea.kr">
 <meta property="og:description" content="만든 사이트를 한곳에 모았어요">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2317203a'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='-apple-system,Helvetica,Arial,sans-serif' font-weight='700' font-size='38' fill='%23fff'%3ES%3C/text%3E%3C/svg%3E">
-<link rel="preload" href="/assets/cards/flysky.webp?v=202612131702" as="image" type="image/webp" crossorigin="anonymous">
+<link rel="preload" href="/assets/cards/flysky.webp?v=202612301640" as="image" type="image/webp" crossorigin="anonymous">
 <script>
 /* 예전에는 첫 화면이 Fly Sky로 넘어갔음: samsungkorea.kr/#timer 같은 옛 링크는 Fly Sky로 이어 줌 */
 if (location.hash.length > 1) location.replace('/flysky/' + location.hash);
@@ -71,7 +71,7 @@ body{
   -webkit-tap-highlight-color:transparent;will-change:transform;
 }
 .open svg{width:0;height:16px;opacity:0;transition:width .3s var(--ease),opacity .25s var(--ease)}
-@media (hover:hover){ .open:hover{gap:8px;padding:0 18px 0 22px} .open:hover svg{width:16px;opacity:1} }
+@media (hover:hover) and (pointer:fine){ .open:hover{gap:8px;padding:0 18px 0 22px} .open:hover svg{width:16px;opacity:1} }
 .open:active{transform:scale(.95)!important}
 .open:focus-visible,.nav:focus-visible{outline:2px solid #5d6ca8;outline-offset:3px}
 .nav{
@@ -80,7 +80,7 @@ body{
   -webkit-tap-highlight-color:transparent;
 }
 .nav svg{width:18px;height:18px}
-@media (hover:hover){ .nav:hover{background:rgba(23,32,58,.1)} }
+@media (hover:hover) and (pointer:fine){ .nav:hover{background:rgba(23,32,58,.1)} }
 .nav:active{transform:scale(.9)}
 
 /* 진행 막대 */
@@ -106,6 +106,10 @@ noscript a{color:var(--ink)}
 .back-bg{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(38px) saturate(1.15);transform:scale(1.15)}
 .back-bg::after{content:"";position:absolute;inset:0;background:rgba(10,14,28,.22)}
 .back-in{position:relative;display:flex;flex-direction:column;height:100%}
+.back-body{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;margin:0 -4px;padding:0 4px}
+.back-body::-webkit-scrollbar{display:none}
+.back-body.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}
+.back-body.more.end{-webkit-mask-image:none;mask-image:none}
 .back-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .back-top small{font-size:13px;font-weight:600;opacity:.75;letter-spacing:.01em}
 .back h2{margin:6px 0 0;font-size:28px;font-weight:700;letter-spacing:-.025em;line-height:1.2}
@@ -113,19 +117,19 @@ noscript a{color:var(--ink)}
 .back ul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
 .back li{display:flex;gap:10px;font-size:14.5px;line-height:1.45;word-break:keep-all}
 .back li::before{content:"";flex:none;width:6px;height:6px;margin-top:8px;border-radius:50%;background:#fff;opacity:.8}
-.back .tags{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px;padding-top:18px}
+.back .tags{flex:none;margin-top:auto;display:flex;flex-wrap:wrap;gap:6px;padding-top:18px}
 .back .tags span{font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.16)}
-.back-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
+.back-row{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
 .back-row .path{flex:1;min-width:0;font-size:14px;opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .go{flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:23px;background:#fff;color:#17203a;
   text-decoration:none;font-size:15px;font-weight:650;transition:transform .2s var(--ease),gap .3s var(--ease);-webkit-tap-highlight-color:transparent}
 .go svg{width:16px;height:16px}
-@media (hover:hover){ .go:hover{gap:12px} }
+@media (hover:hover) and (pointer:fine){ .go:hover{gap:12px} }
 .go:active{transform:scale(.95)}
 .x{flex:none;width:36px;height:36px;margin:-4px -6px 0 0;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;
   background:rgba(255,255,255,.16);color:#fff;transition:transform .2s var(--ease),background .2s;-webkit-tap-highlight-color:transparent}
 .x svg{width:16px;height:16px}
-@media (hover:hover){ .x:hover{background:rgba(255,255,255,.26)} }
+@media (hover:hover) and (pointer:fine){ .x:hover{background:rgba(255,255,255,.26)} }
 .x:active{transform:scale(.9)}
 .go:focus-visible,.x:focus-visible{outline:2px solid #fff;outline-offset:3px}
 @media (max-width:600px){
@@ -182,9 +186,11 @@ noscript a{color:var(--ink)}
               <div><small id="popCat"></small><h2 id="popTitle"></h2></div>
               <button class="x" id="popClose" type="button" aria-label="닫기"><svg viewBox="0 0 20 20" fill="none"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
             </div>
-            <p id="popDesc"></p>
-            <ul id="popList"></ul>
-            <div class="tags" id="popTags"></div>
+            <div class="back-body" id="popBody">
+              <p id="popDesc"></p>
+              <ul id="popList"></ul>
+              <div class="tags" id="popTags"></div>
+            </div>
             <div class="back-row">
               <span class="path" id="popPath"></span>
               <a class="go" id="popGo" href="/">사이트 열기<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4.5-5L15 10l-4.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -202,7 +208,7 @@ noscript a{color:var(--ink)}
     <li><a href="/flysky/">Fly Sky</a></li><li><a href="/monaco/">Fly Sky · Monaco</a></li>
     <li><a href="/travelog/">travelog</a></li><li><a href="/zoomout-geography/">ZoomOut Geography</a></li>
     <li><a href="/interactive/">Interactive</a></li><li><a href="/yonsei-medical/">활우 스튜디오</a></li>
-    <li><a href="/sasadomi/">sasadomi</a></li><li><a href="/todaysmenu/">세종영재 급식</a></li>
+    <li><a href="/sasadomi/">sasadomi</a></li><li><a href="/todaysmenu/">세종영재 급식</a></li><li><a href="/gpxviewer/">GPX 지도</a></li><li><a href="/health/">걸음 기록 카드</a></li>
   </ul></noscript>
 </main>
 
@@ -254,11 +260,19 @@ noscript a{color:var(--ink)}
     { id: 'todaysmenu', name: '세종영재 급식', desc: '오늘의 급식 메뉴', cat: '학교',
       about: '세종과학예술영재학교의 오늘 급식을 바로 보여 줘요.',
       points: ['조식 · 중식 · 석식을 한 화면에', '지금 시간의 식사를 먼저 펼쳐 줌', '날짜 넘기기와 다크 모드'],
-      tags: ['급식', 'NEIS'] }
+      tags: ['급식', 'NEIS'] },
+    { id: 'gpxviewer', name: 'GPX 지도', desc: '지나온 길을 지도로', cat: '지도 · 기록',
+      about: 'GPX 파일을 올리면 지나온 길을 지도와 구간 목록으로 보여 줘요.',
+      points: ['고도 · 속도 그래프와 구간별 기록', '지나온 길을 따라가는 경로 재생', '내 경로 모아 보기와 PNG 저장'],
+      tags: ['GPX', 'MapLibre'] },
+    { id: 'health', name: '걸음 기록 카드', desc: '가장 많이 걸은 날', cat: '건강',
+      about: '삼성 헬스 걸음 기록을 올리면 가장 많이 걸은 날을 카드 한 장으로 만들어 줘요.',
+      points: ['최고 기록과 기록을 경신한 날 보기', '보여 줄 기록 수 고르기', '한국어 · 영어 카드 PNG 저장'],
+      tags: ['삼성 헬스', 'CSV'] }
   ];
   var n = SITES.length;
   var cardSrc = function (s) { return '/assets/cards/' + s.id + '.webp?v=' + CARD_V; };
-  var CARD_V = '202612131702'; /* 카드 이미지를 바꾸면 이 값을 올려서 캐시를 무효화 */
+  var CARD_V = '202612301640'; /* 카드 이미지를 바꾸면 이 값을 올려서 캐시를 무효화 */
   var href = function (s) { return '/' + s.id + '/'; };
 
   var carousel = document.getElementById('work-carousel');
@@ -403,7 +417,7 @@ noscript a{color:var(--ink)}
   }
   function geometry() {
     var vw = window.innerWidth, vh = window.innerHeight;
-    var W = Math.min(460, vw * 0.88), H = W * 1.25;
+    var W = Math.min(460, vw * (vw <= 600 ? 0.92 : 0.88)), H = W * 1.25;
     if (H > vh * 0.86) { H = vh * 0.86; W = H / 1.25; }
     var b = cardBox || { w: W * 0.7, h: H * 0.7, cx: vw / 2, cy: vh / 2 };
     return { W: W, H: H, x: (vw - W) / 2, y: (vh - H) / 2, s: b.h / H, sx: b.cx - b.w / 2, sy: b.cy - b.h / 2 };
