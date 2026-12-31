@@ -11,7 +11,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="preload" href="/assets/cards/flysky.webp?v=202612301730" as="image" type="image/webp" crossorigin="anonymous">
+<link rel="preload" href="/assets/cards/flysky.webp?v=202612311200" as="image" type="image/webp" crossorigin="anonymous">
 <script>
 /* 예전에는 첫 화면이 Fly Sky로 넘어갔음: samsungkorea.kr/#timer 같은 옛 링크는 Fly Sky로 이어 줌 */
 if (location.hash.length > 1) location.replace('/flysky/' + location.hash);
@@ -82,10 +82,11 @@ body{
 .nav:active{transform:scale(.9)}
 
 /* 진행 막대 */
-.bar{position:relative;display:flex;gap:6px;pointer-events:auto}
-.bar button{width:22px;height:14px;padding:0;border:0;background:none;cursor:pointer;position:relative}
+.bar{--bw:22px;--bg:6px;position:relative;display:flex;gap:var(--bg);pointer-events:auto}
+@media (max-width:600px){.bar{--bw:17px;--bg:5px}}
+.bar button{width:var(--bw);height:14px;padding:0;border:0;background:none;cursor:pointer;position:relative}
 .bar button::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;border-radius:1px;background:rgba(23,32,58,.14)}
-.bar i{position:absolute;top:6px;left:0;width:22px;height:2px;border-radius:1px;background:var(--ink);transition:transform .45s var(--ease);pointer-events:none}
+.bar i{position:absolute;top:6px;left:0;width:var(--bw);height:2px;border-radius:1px;background:var(--ink);transform:translateX(calc(var(--k,0) * (var(--bw) + var(--bg))));transition:transform .45s var(--ease);pointer-events:none}
 
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 noscript ul{position:relative;z-index:3;list-style:none;margin:100px auto;padding:0 24px;max-width:480px;line-height:2}
@@ -204,7 +205,7 @@ noscript a{color:var(--ink)}
   </nav>
   <noscript><ul>
     <li><a href="/flysky/">Fly Sky</a></li><li><a href="/monaco/">Fly Sky · Monaco</a></li>
-    <li><a href="/travelog/">travelog</a></li><li><a href="/zoomout-geography/">ZoomOut Geography</a></li>
+    <li><a href="/travelog/">travelog</a></li><li><a href="/travelmap/">여행 지도</a></li><li><a href="/zoomout-geography/">ZoomOut Geography</a></li>
     <li><a href="/interactive/">Interactive</a></li><li><a href="/yonsei-medical/">활우 스튜디오</a></li>
     <li><a href="/sasadomi/">sasadomi</a></li><li><a href="/todaysmenu/">세종영재 급식</a></li><li><a href="/gpxviewer/">GPX 지도</a></li><li><a href="/health/">걸음 기록 카드</a></li>
   </ul></noscript>
@@ -239,6 +240,10 @@ noscript a{color:var(--ink)}
       about: '다녀온 나라를 지도에 칠하고 기록하는 나만의 여행 지도예요.',
       points: ['다녀옴 · 살아봄 · 가고 싶음으로 나라를 칠하기', '195개국 중 몇 곳인지, 대륙별 진행률', '공유 링크와 이미지로 내 지도 보내기'],
       tags: ['지도', '기록'] },
+    { id: 'travelmap', name: '여행 지도', desc: '다녀온 여행과 갈 여행을 지도로', cat: '여행',
+      about: '다녀온 여행과 갈 여행의 일정을 실제 이동 경로와 함께 지도에 모아 보여 줘요.',
+      points: ['날짜별로 나눠 보는 그날의 이동 경로', '항공과 기차 · 버스를 나눠 그린 노선', '여행마다 따로 펼쳐 보는 지도'],
+      tags: ['지도', '여행 일정'] },
     { id: 'zoomout-geography', name: 'ZoomOut Geography', desc: '라벨 없는 위성 사진으로 도시 맞히기', cat: '게임',
       about: '라벨 없는 위성 사진만 보고 도시를 맞히는 퀴즈예요. 전 세계 771개 도시가 나와요.',
       points: ['출제 범위와 문제 수를 골라 새 게임 시작', '틀린 도시만 모아 다시 풀기', '즐겨찾기와 기록 저장'],
@@ -270,7 +275,7 @@ noscript a{color:var(--ink)}
   ];
   var n = SITES.length;
   var cardSrc = function (s) { return '/assets/cards/' + s.id + '.webp?v=' + CARD_V; };
-  var CARD_V = '202612301730'; /* 카드 이미지를 바꾸면 이 값을 올려서 캐시를 무효화 */
+  var CARD_V = '202612311200'; /* 카드 이미지를 바꾸면 이 값을 올려서 캐시를 무효화 */
   var href = function (s) { return '/' + s.id + '/'; };
 
   var carousel = document.getElementById('work-carousel');
@@ -308,7 +313,7 @@ noscript a{color:var(--ink)}
     var s = SITES[k];
     openEl.href = href(s);
     openEl.setAttribute('aria-label', s.name + ' 열기');
-    barInd.style.transform = 'translateX(' + (k * 28) + 'px)';
+    barInd.style.setProperty('--k', k);
 
     /* 제목: 넘긴 방향으로 밀려 나감 */
     var next = document.createElement('span');
